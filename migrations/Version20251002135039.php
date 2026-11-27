@@ -7,26 +7,20 @@ namespace DoctrineMigrations;
 use Doctrine\DBAL\Schema\Schema;
 use Doctrine\Migrations\AbstractMigration;
 
-/**
- * Auto-generated Migration: Please modify to your needs!
- */
 final class Version20251002135039 extends AbstractMigration
 {
     public function getDescription(): string
     {
-        return '';
+        return 'Ajout du statut aux contacts.';
     }
 
     public function up(Schema $schema): void
     {
-        // this up() migration is auto-generated, please modify it to your needs
-        $this->addSql('ALTER TABLE contact ADD status VARCHAR(20) NOT NULL');
-        $this->addSql('UPDATE contact SET status = "new"');
+        $this->addSql("ALTER TABLE contact ADD status VARCHAR(20) DEFAULT 'new' NOT NULL");
     }
 
     public function down(Schema $schema): void
     {
-        // this down() migration is auto-generated, please modify it to your needs
         $this->addSql('ALTER TABLE contact DROP status');
     }
 }
