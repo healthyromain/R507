@@ -85,7 +85,7 @@ final class MainController extends AbstractController
     public function export(ContactRepository $repository): Response
     {
         $contacts = $repository->findAll();
-        $lines = ["Id;Prénom;Nom;Message;Statut;Date"];
+        $lines = ['Id;Prénom;Nom;Message;Statut;Date'];
 
         foreach ($contacts as $contact) {
             $lines[] = sprintf(
