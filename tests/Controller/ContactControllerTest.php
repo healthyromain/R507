@@ -30,4 +30,15 @@ class ContactControllerTest extends WebTestCase
 
         $this->assertResponseRedirects('/');
     }
+
+    public function testContactExport(): void
+    {
+        $client = static::createClient();
+
+        $client->request('GET', '/export');
+
+        $this->assertResponseIsSuccessful();
+        $this->assertResponseHeaderSame('content-type', 'text/csv; charset=utf-8');
+        $this->assertStringContainsString('Id;Prénom;Nom;Message;Statut;Date', (string) $client->getResponse()->getContent());
+    }
 }
