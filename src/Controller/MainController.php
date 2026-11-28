@@ -80,4 +80,28 @@ final class MainController extends AbstractController
             'contacts' => $contacts,
         ]);
     }
+
+    #[Route('/export', name: 'export')]
+    public function export(ContactRepository $repository): Response
+    {
+        $contacts = $repository->findAll();
+        $lines = ["Id;Prénom;Nom;Message;Statut;Date"];
+
+        foreach ($contacts as $contact) {
+            $lines[] = sprintf(
+                '%d;%s;%s;%s;%s;%s',
+                $contact->getId() ?? 0,
+                str_replace(';', ',', $contact->getFirstName() ?? ''),
+                str_replace(';', ',', $contact->getName() ?? ''),
+                str_replace(["\r", "\n", ';'], [' ', ' ', ','], $contact->getMessage() ?? ''),
+                $contact->getStatus() ?? '',
+                $contact->getCreatedAt()?->format('Y-m-d H:i:s') ?? ''
+            );
+        }
+
+        return new Response(implode("\n", $lines), Response::HTTP_OK, [
+            'Content-Type' => 'text/csv; charset=utf-8',
+            'Content-Disposition' => 'attachment; filename="contacts.csv"',
+        ]);
+    }
 }
