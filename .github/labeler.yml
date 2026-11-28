@@ -1,0 +1,8 @@
+feature:
+  - 'src/**'
+tests:
+  - 'tests/**'
+ci:
+  - '.github/**'
+docs:
+  - 'README.md'
